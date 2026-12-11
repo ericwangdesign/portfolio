@@ -3,6 +3,8 @@
 window.EWHOME = {
   LINE: 'Eric Wang designs Antigravity at Google DeepMind.',
   PREV: 'Previously at Google Maps.',
+  // every word its own object: a span per word, spaces kept between them (so the lines read normally at rest)
+  words: (t, cls, mark = {}) => t.split(' ').map(w => `<span class="bd ${cls}${mark[w] ? ' ' + mark[w] : ''}">${w}</span>`).join(' '),
   css: `
   .scene { background: #000; color: #fff; font: 16px/1.4 "Geist", system-ui, -apple-system, sans-serif;
     letter-spacing: -0.01em; -webkit-font-smoothing: antialiased; text-align: center; }
