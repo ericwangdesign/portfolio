@@ -1,9 +1,12 @@
 ---
-// Eric Wang — portfolio landing. One line, centered, Geist 16.
+// Eric Wang — portfolio landing. One line and where I was before, centered, Geist 16.
+// Every word is its own object: tap "Antigravity" and they float (src/scripts/zero-gravity.js).
 // The full page (work, experiments, window light) is in git history before this commit.
 import Analytics from "../components/Analytics.astro";
 
 const canonical = "https://www.ericwangdesign.com/";
+const line = "Eric Wang is a designer at Google DeepMind building Antigravity.";
+const before = "Previously at Google Maps.";
 ---
 
 <!doctype html>
@@ -12,12 +15,12 @@ const canonical = "https://www.ericwangdesign.com/";
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Eric Wang Design</title>
-    <meta name="description" content="Eric Wang is a Designer at Google Maps." />
+    <meta name="description" content={line} />
     <link rel="canonical" href={canonical} />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Eric Wang" />
     <meta property="og:title" content="Eric Wang Design" />
-    <meta property="og:description" content="Eric Wang is a Designer at Google Maps." />
+    <meta property="og:description" content={line} />
     <meta property="og:url" content={canonical} />
     <meta name="theme-color" content="#000000" />
     <link rel="icon" type="image/png" href="/favicon-darkbg.png" />
@@ -60,7 +63,7 @@ const canonical = "https://www.ericwangdesign.com/";
       body {
         font-family: "Geist", system-ui, -apple-system, sans-serif;
         font-size: 16px;
-        line-height: 1.4;
+        line-height: 1.2;
         letter-spacing: -0.01em;
         text-align: center;
         -webkit-font-smoothing: antialiased;
@@ -72,19 +75,91 @@ const canonical = "https://www.ericwangdesign.com/";
         position: fixed;
         inset: 0;
         display: flex;
+        flex-direction: column;
         align-items: center;
         justify-content: center;
+        gap: 4px;
         padding: 0 16px;
+        overflow: hidden;
       }
 
       p {
         margin: 0;
       }
+
+      .before {
+        color: #8c8c8c;
+      }
+
+      .w {
+        display: inline-block;
+        cursor: grab;
+        user-select: none;
+        -webkit-user-select: none;
+        touch-action: none;
+      }
+
+      .w.held {
+        cursor: grabbing;
+      }
+
+      /* The one control on the page, underlined like a link. */
+      .key {
+        cursor: pointer;
+        text-decoration: underline;
+        text-decoration-thickness: 1px;
+        text-underline-offset: 4px;
+        text-decoration-color: #5c5c5c;
+        transition: text-decoration-color 0.15s;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      .key:hover,
+      [data-floating] .key {
+        text-decoration-color: currentColor;
+      }
+
+      .key:focus-visible {
+        outline: 2px solid #4da6ff;
+        outline-offset: 4px;
+        border-radius: 2px;
+      }
+
+      /* On a phone the sentence takes two even lines. The width is capped so a
+         bigger phone breaks it in the same place. */
+      @media (max-width: 600px) {
+        body {
+          line-height: 1.25;
+        }
+
+        main {
+          gap: 8px;
+          padding: 0 40px;
+        }
+
+        p {
+          max-width: 310px;
+        }
+      }
     </style>
   </head>
   <body>
     <main>
-      <p>Eric Wang is a Designer at Google Maps.</p>
+      <p>
+        {line.split(" ").map((w) =>
+          w === "Antigravity." ? (
+            <><span class="w key" role="button" tabindex="0" aria-pressed="false">{w}</span>{" "}</>
+          ) : (
+            <><span class="w">{w}</span>{" "}</>
+          )
+        )}
+      </p>
+      <p class="before">
+        {before.split(" ").map((w) => <><span class="w">{w}</span>{" "}</>)}
+      </p>
     </main>
+    <script>
+      import "../scripts/zero-gravity.js";
+    </script>
   </body>
 </html>
