@@ -1,4 +1,5 @@
-// Zero gravity for the home page. Tap "Antigravity" and every word lifts off and floats near its place in the
+// Zero gravity for the home page. Left alone, the end of "Antigravity" floats: each letter a little higher and looser
+// than the one before. Tap "Antigravity" and every word lifts off and floats near its place in the
 // sentence; tap it again and they settle back. Any word can be grabbed and thrown: it bounces off the window's
 // edges and drifts home. Grabbing a word also turns gravity off.
 const GAP = 10; // how much further apart the words of a line sit while floating
@@ -22,6 +23,50 @@ const draw = () => words.forEach((b) => {
   b.el.style.transform = `translate(${b.x.toFixed(1)}px, ${b.y.toFixed(1)}px) rotate(${b.a.toFixed(2)}deg)`;
 });
 
+// Coming loose: what the word does before anyone touches it. The first HOLD letters sit on the line, and each one after
+// them floats more than the last. Tuned in Atelier (scenes/home-g3.js).
+const HOLD = 4, SPREAD = 0.8; // letters that stay put, and the extra px between the ones that don't
+const RISE = 5, BOB = 3.25, SWAY = 0.5, TILT = 5, PACE = 3, WAVE = 0.48; // px, px, px, degrees, seconds, lag per letter
+const still = matchMedia("(prefers-reduced-motion: reduce)");
+const text = key.firstChild;
+const letters = [...text.data].map((t) => {
+  const el = document.createElement("span");
+  el.className = "letter"; el.textContent = t; el.setAttribute("aria-hidden", "true");
+  return el;
+});
+key.classList.add("split"); key.append(...letters);
+
+// Each letter is laid exactly where the word's own text already has it, kerning included.
+const split = () => {
+  const x0 = key.getBoundingClientRect().left, range = document.createRange();
+  letters.forEach((el, i) => {
+    range.setStart(text, i); range.setEnd(text, i + 1);
+    el.style.left = (range.getBoundingClientRect().left - x0).toFixed(3) + "px";
+  });
+};
+
+// A bob that never quite repeats: a main wave, and a smaller one out of step with it. -1 to 1.
+const bob = (t, pace, ph) => {
+  const w = 6.2832 / pace;
+  return Math.sin(t * w + ph) * 0.78 + Math.sin(t * w * 0.618 + ph * 1.7 + 1) * 0.22;
+};
+
+// How loose the letters are, 0 to 1. They let go while the word is held or everything floats, since it moves already.
+let loose = 0, age = 0, then = 0;
+const hover = (now) => {
+  const dt = Math.min(0.1, (now - then) / 1000), on = !still.matches && !floating && !held;
+  then = now; age += dt;
+  loose += ((on ? 1 : 0) - loose) * (1 - Math.exp(-dt / (on ? 0.7 : 0.2)));
+  letters.forEach((el, i) => {
+    if (i < HOLD) return;
+    const k = ((i - HOLD + 1) / (letters.length - HOLD)) ** 1.4, ph = -i * WAVE;
+    const x = (i - HOLD) * SPREAD + SWAY * k * bob(age, PACE * 1.4, ph + 2);
+    const y = (BOB * bob(age, PACE, ph) - RISE) * k, a = TILT * k * bob(age, PACE * 1.5, ph * 1.5 + i);
+    el.style.transform = `translate(${(x * loose).toFixed(3)}px, ${(y * loose).toFixed(3)}px) rotate(${(a * loose).toFixed(3)}deg)`;
+  });
+  requestAnimationFrame(hover);
+};
+
 // Where each word sits in the layout, and how far each line can open up while floating.
 const measure = () => {
   words.forEach((b) => (b.el.style.transform = ""));
@@ -30,6 +75,7 @@ const measure = () => {
     b.hx = r.left; b.hy = r.top; b.w = r.width; b.h = r.height;
     b.fs = parseFloat(getComputedStyle(b.el).fontSize);
   });
+  split();
   const W = root.offsetWidth, rows = [];
   [...words].sort((p, q) => p.hy - q.hy || p.hx - q.hx).forEach((b) => {
     const r = rows.at(-1);
@@ -166,3 +212,5 @@ key.addEventListener("click", (e) => { if (e.detail === 0) set(!floating); });
 measure();
 document.fonts?.ready.then(measure);
 addEventListener("resize", measure);
+then = performance.now();
+requestAnimationFrame(hover);
