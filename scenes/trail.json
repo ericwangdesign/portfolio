@@ -34,5 +34,23 @@
   "notes": [],
   "summary": "The letters come loose one by one towards the end of the word.",
   "status": "done"
+ },
+ {
+  "id": "home-h1",
+  "from": "home-g3",
+  "kind": "notes",
+  "at": 1798608713089,
+  "notes": [],
+  "summary": "The pointer turns into the Antigravity mark near the word.",
+  "status": "done"
+ },
+ {
+  "id": "home-h2",
+  "from": "home-g3",
+  "kind": "notes",
+  "at": 1798608713090,
+  "notes": [],
+  "summary": "The pointer is always the Antigravity mark.",
+  "status": "done"
  }
 ]

@@ -2,6 +2,7 @@
 // plus an idle float for the word Antigravity: what it does before anyone touches the page.
 //
 //   EWLIVE.html, EWLIVE.css     the page
+//   EWLIVE.loose                the idle float that went live on Dec 29, with its settled values in .set
 //   EWLIVE.run(root, idle)      the motion. idle is { pieces(root), pose(i, n, t, v), room(v) } or nothing (the page as it is live)
 //
 // The idle float lives on its own layer, inside the word: the word keeps its text where it is, without the live underline,
@@ -47,7 +48,8 @@ window.EWLIVE = {
     /* ---- idle float ---- */
     const still = matchMedia('(prefers-reduced-motion: reduce)');
     let pcs = [], cut = '', age = 0, amount = 0, room = 0, leading = 0;
-    const val = k => parseFloat(scene.style.getPropertyValue('--' + k)) || 0;
+    // a tuner's value, or the settled one when a version has no tuner for it
+    const val = k => { const n = parseFloat(scene.style.getPropertyValue('--' + k)); return isNaN(n) ? idle?.set?.[k] || 0 : n; };
     // Cut the word into pieces and lay each one exactly where its letters already sit, kerning included.
     const split = () => {
       key.querySelectorAll('.pc').forEach(n => n.remove());
@@ -182,6 +184,18 @@ window.EWLIVE = {
 
   // A slow bob that never quite repeats: a main wave and a smaller one that runs out of step with it. -1 to 1.
   bob: (t, pace, ph = 0) => { const w = 6.2832 / Math.max(.5, pace); return Math.sin(t * w + ph) * .78 + Math.sin(t * w * .618 + ph * 1.7 + 1) * .22; },
+  loose: {
+    set: { lift: 5, drift: 3.25, sway: .5, tilt: 5, pace: 3, wait: 0, hold: 4, track: 5, wave: 30, leading: 1.3 },
+    pieces: () => [...WORD].map(t => ({ t })),
+    // the floating letters stand further apart, by a share of the type size; the ones that hold keep their spacing
+    room: v => (11 - v('hold')) * v('track') * .16,
+    pose: (i, n, t, v) => {
+      const { bob } = EWLIVE, h = v('hold'), k = Math.max(0, Math.min(1, (i - h + 1) / (n - h))) ** 1.4; // 0 while it holds, 1 at the end
+      const ph = -i * v('wave') / 100 * 1.6; // how far behind the letter before it each one runs
+      const gap = Math.max(0, i - h) * v('track') * .16; // 1% of 16px type
+      return [gap + v('sway') * k * bob(t, v('pace') * 1.4, ph + 2), (-v('lift') + v('drift') * bob(t, v('pace'), ph)) * k, v('tilt') * k * bob(t, v('pace') * 1.5, ph * 1.5 + i)];
+    },
+  },
   // The tuners every option shares, with its own defaults.
   tuners: d => [
     { key: 'lift', label: 'Height', type: 'range', min: 0, max: 16, step: .5, value: d.lift, unit: 'px', css: '--lift' },
