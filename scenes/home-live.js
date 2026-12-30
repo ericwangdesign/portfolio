@@ -4,7 +4,7 @@
 //   EWLIVE.html, EWLIVE.css     the page
 //   EWLIVE.run(root, idle)      the motion. idle is { pieces(root), pose(i, n, t, v) } or nothing (the page as it is live)
 //
-// The idle float lives on its own layer, inside the word: the word keeps its text and its underline where they are,
+// The idle float lives on its own layer, inside the word: the word keeps its text where it is, without the live underline,
 // and the letters you see are drawn over it in pieces. So the sentence never moves by a pixel, tapping and throwing
 // work exactly as they do live, and the two motions add up instead of fighting.
 {
@@ -27,13 +27,10 @@ window.EWLIVE = {
     text-decoration-color: #5c5c5c; transition: text-decoration-color .15s; -webkit-tap-highlight-color: transparent; }
   .key:hover, [data-floating] .key { text-decoration-color: #fff; }
   .key:focus-visible { outline: 2px solid #4da6ff; outline-offset: 4px; border-radius: 2px; }
-  /* with an idle float: the word's own text holds the place and the underline, the pieces are what you see */
-  .key.split { color: transparent; }
+  /* with an idle float: the word's own text holds the place, the pieces are what you see, and there is no underline */
+  .key.split { color: transparent; text-decoration: none; }
   .pc { position: absolute; top: 0; white-space: pre; color: #fff; pointer-events: none; }
   .pc.moves { will-change: transform; }
-  [data-line="follows"] .key.split { text-decoration-color: transparent; }
-  [data-line="follows"] .pc { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; text-decoration-color: #5c5c5c; }
-  [data-line="follows"] .key:hover .pc, [data-line="follows"] [data-floating] .pc { text-decoration-color: #fff; }
   @container (max-width: 600px) { main { line-height: 1.25; gap: 8px; padding: 0 40px; } p { max-width: 310px; } }`,
 
   run(scene, idle) {

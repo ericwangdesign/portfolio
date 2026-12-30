@@ -2,10 +2,9 @@
 const { bob } = EWLIVE;
 SCENES.push({
   id: 'home-g2', title: 'Home', version: 'G2 · Whole word', size: [1440, 900],
-  note: 'Antigravity hovers as one piece while the rest of the line stays put. Its underline stays on the line, so you see the height. Tap it and everything floats, as live.',
+  note: 'Antigravity hovers as one piece while the rest of the line stays put. Tap it and everything floats, as live.',
   steps: [{ label: 'Page', dur: 4 }],
   controls: [
-    { key: 'line', label: 'Underline', type: 'seg', options: [['stays', 'Stays'], ['follows', 'Follows']], value: 'stays', attr: 'line' },
     ...EWLIVE.tuners({ lift: 4, drift: 2, sway: .5, tilt: 1.5, pace: 6, wait: 1 }),
   ],
   html: EWLIVE.html, css: EWLIVE.css,
