@@ -31,7 +31,7 @@ window.EWLIVE = {
   .key.split { color: transparent; text-decoration: none; }
   .pc { position: absolute; top: 0; white-space: pre; color: #fff; pointer-events: none; }
   .pc.moves { will-change: transform; }
-  @container (max-width: 600px) { main { line-height: 1.25; gap: 8px; padding: 0 40px; } p { max-width: 310px; } }`,
+  @container (max-width: 600px) { main { line-height: var(--leading, 1.25); gap: 8px; padding: 0 40px; } p { max-width: 310px; } }`,
 
   run(scene, idle) {
     const GAP = 10, AX = 2, AY = 6, AA = 3.5, LIFT = -10, EDGE = 8, ROOM = 12, STEP = 1000 / 60;
@@ -46,7 +46,7 @@ window.EWLIVE = {
 
     /* ---- idle float ---- */
     const still = matchMedia('(prefers-reduced-motion: reduce)');
-    let pcs = [], cut = '', age = 0, amount = 0, room = 0;
+    let pcs = [], cut = '', age = 0, amount = 0, room = 0, leading = 0;
     const val = k => parseFloat(scene.style.getPropertyValue('--' + k)) || 0;
     // Cut the word into pieces and lay each one exactly where its letters already sit, kerning included.
     const split = () => {
@@ -69,7 +69,7 @@ window.EWLIVE = {
       if (!idle) return;
       // Letters that spread need width: the word keeps it from the start, so the line is centred with them apart.
       const need = still.matches ? 0 : idle.room?.(val) || 0;
-      if (need !== room) { room = need; key.style.paddingRight = need + 'px'; measure(); }
+      if (need !== room || val('leading') !== leading) { room = need; leading = val('leading'); key.style.paddingRight = need + 'px'; measure(); }
       if (idle.pieces(scene).map(r => r.t).join('|') !== cut) { split(); draw(); }
       // The page opens at rest; after the wait the word comes loose over a second or two. A held or fully floating
       // word lets go of the idle float, since it already moves by its own rules.

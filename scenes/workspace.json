@@ -2,15 +2,7 @@
   "variants": [],
   "ctl": {
     "home-g3": {
-      "sway": 0.5,
-      "drift": 3.25,
-      "tilt": 5,
-      "pace": 3,
-      "hold": 4,
-      "wave": 30,
-      "lift": 5,
-      "track": 5,
-      "wait": 0
+      "leading": 1.3
     }
   }
 }
