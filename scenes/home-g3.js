@@ -1,7 +1,7 @@
 {
 const { bob } = EWLIVE;
 SCENES.push({
-  id: 'home-g3', title: 'Home', version: 'G3 · Coming loose', size: [1440, 900],
+  id: 'home-g3', title: 'Home', version: 'G3 · Coming loose, live', size: [1440, 900],
   note: 'Gravity fades along the word: the A sits on the line, and each letter after it floats a little higher and looser, up to the y, with a little more air between them. A slow wave runs through them. Tap it and everything floats, as live.',
   steps: [{ label: 'Page', dur: 4 }],
   controls: [
