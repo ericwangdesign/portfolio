@@ -7,8 +7,10 @@
       "tilt": 5,
       "pace": 3,
       "hold": 4,
-      "wave": 25,
-      "lift": 5
+      "wave": 30,
+      "lift": 5,
+      "track": 5,
+      "wait": 0
     }
   }
 }

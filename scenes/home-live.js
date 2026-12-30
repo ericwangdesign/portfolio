@@ -2,7 +2,7 @@
 // plus an idle float for the word Antigravity: what it does before anyone touches the page.
 //
 //   EWLIVE.html, EWLIVE.css     the page
-//   EWLIVE.run(root, idle)      the motion. idle is { pieces(root), pose(i, n, t, v) } or nothing (the page as it is live)
+//   EWLIVE.run(root, idle)      the motion. idle is { pieces(root), pose(i, n, t, v), room(v) } or nothing (the page as it is live)
 //
 // The idle float lives on its own layer, inside the word: the word keeps its text where it is, without the live underline,
 // and the letters you see are drawn over it in pieces. So the sentence never moves by a pixel, tapping and throwing
@@ -46,7 +46,7 @@ window.EWLIVE = {
 
     /* ---- idle float ---- */
     const still = matchMedia('(prefers-reduced-motion: reduce)');
-    let pcs = [], cut = '', age = 0, amount = 0;
+    let pcs = [], cut = '', age = 0, amount = 0, room = 0;
     const val = k => parseFloat(scene.style.getPropertyValue('--' + k)) || 0;
     // Cut the word into pieces and lay each one exactly where its letters already sit, kerning included.
     const split = () => {
@@ -67,6 +67,9 @@ window.EWLIVE = {
     };
     const idleStep = dt => {
       if (!idle) return;
+      // Letters that spread need width: the word keeps it from the start, so the line is centred with them apart.
+      const need = still.matches ? 0 : idle.room?.(val) || 0;
+      if (need !== room) { room = need; key.style.paddingRight = need + 'px'; measure(); }
       if (idle.pieces(scene).map(r => r.t).join('|') !== cut) { split(); draw(); }
       // The page opens at rest; after the wait the word comes loose over a second or two. A held or fully floating
       // word lets go of the idle float, since it already moves by its own rules.
