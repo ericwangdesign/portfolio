@@ -1,0 +1,38 @@
+[
+ {
+  "id": "home-g0",
+  "from": "home-f4",
+  "kind": "notes",
+  "at": 1798590885918,
+  "notes": [],
+  "summary": "The page as it is live since December 25, brought into Atelier with its real wording and motion.",
+  "status": "done"
+ },
+ {
+  "id": "home-g1",
+  "from": "home-g0",
+  "kind": "notes",
+  "at": 1798590885919,
+  "notes": [],
+  "summary": "Only the last letter floats by default.",
+  "status": "done"
+ },
+ {
+  "id": "home-g2",
+  "from": "home-g0",
+  "kind": "notes",
+  "at": 1798590885920,
+  "notes": [],
+  "summary": "The whole word floats by default, over its own underline.",
+  "status": "done"
+ },
+ {
+  "id": "home-g3",
+  "from": "home-g0",
+  "kind": "notes",
+  "at": 1798590885921,
+  "notes": [],
+  "summary": "The letters come loose one by one towards the end of the word.",
+  "status": "done"
+ }
+]
